@@ -4,10 +4,12 @@
 [![rank](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/kongfuchongerhao/entry-crack128-20261215/rank.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb)
 [![reward](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/kongfuchongerhao/entry-crack128-20261215/reward.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb)
 
-Fast Python factorer for up to 128 integers below 2^62: remainder-tree
-batch trial division against the primorial of all primes up to 100000,
-deterministic Miller-Rabin for 64-bit integers, a short Fermat probe for
-close factors, and Pollard-Brent rho with batched gcd for hard composites.
+Fast Python factorer for up to 128 integers below 2^62. Deterministic
+Miller-Rabin (exact below 2^64) certifies primes up front, gcds against
+block primorials of the primes up to 100000 strip every small factor in
+batch, a short Fermat probe catches close factor pairs, and
+Pollard-Brent rho with batched gcd splits hard composites. Distinct
+values are cached, so repeats cost nothing.
 
 ## Run it
 
