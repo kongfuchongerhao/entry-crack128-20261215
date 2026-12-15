@@ -129,11 +129,20 @@ def pollard_brent(n):
         shift += 1
 
 
+_PRIME_MEMO = {}
+
+
 def split_hard(n, out):
     """Factor n (no prime factor <= SIEVE_LIMIT) into out."""
     if n == 1:
         return
-    if is_prime(n):
+    # Cofactors recur across inputs; memoise the primality verdict so
+    # a repeated hard cofactor never pays for Miller-Rabin twice.
+    verdict = _PRIME_MEMO.get(n)
+    if verdict is None:
+        verdict = is_prime(n)
+        _PRIME_MEMO[n] = verdict
+    if verdict:
         out.append(n)
         return
     divisor = fermat_probe(n)
